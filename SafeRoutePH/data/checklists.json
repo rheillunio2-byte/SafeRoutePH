@@ -1,0 +1,32 @@
+{
+  "gobag": [
+    { "id": "water", "label": "Drinking water", "note": "Safe drinking water for each person" },
+    { "id": "food", "label": "Ready-to-eat food", "note": "Non-perishable, easy to open" },
+    { "id": "first-aid", "label": "First-aid kit", "note": "Basic supplies and any personal needs" },
+    { "id": "medicine", "label": "Personal medicines", "note": "Maintenance medicines and prescriptions" },
+    { "id": "flashlight", "label": "Flashlight", "note": "With spare batteries" },
+    { "id": "power-bank", "label": "Power bank and charging cable", "note": "Kept charged" },
+    { "id": "radio", "label": "Battery or hand-crank radio", "note": "For official updates if the network is down" },
+    { "id": "documents", "label": "Important documents", "note": "Copies in a waterproof pouch" },
+    { "id": "clothes", "label": "Extra clothing", "note": "Dry clothes and underwear" },
+    { "id": "rain-gear", "label": "Raincoat or poncho", "note": "" },
+    { "id": "hygiene", "label": "Hygiene supplies", "note": "Soap, tissue, sanitizer" },
+    { "id": "whistle", "label": "Emergency whistle", "note": "For signalling for help" },
+    { "id": "cash", "label": "Emergency cash", "note": "Small bills and coins" },
+    { "id": "masks", "label": "Face masks", "note": "" },
+    { "id": "contact-paper", "label": "Paper list of emergency contacts", "note": "Useful if your phone is dead or lost" },
+    { "id": "special-needs", "label": "Items for infants, elderly, or pets", "note": "Formula, diapers, mobility aids, pet food, as applicable" }
+  ],
+  "family": [
+    { "id": "meeting-point", "label": "Agree on a family meeting point", "note": "One near home, one outside your area" },
+    { "id": "evac-site", "label": "Confirm your evacuation site and route with your barangay or CDRRMD", "note": "Do not assume a place is an official evacuation center" },
+    { "id": "out-of-area", "label": "Choose an out-of-area contact everyone can message", "note": "" },
+    { "id": "write-numbers", "label": "Write down key phone numbers on paper", "note": "" },
+    { "id": "medical-needs", "label": "List medical needs, allergies and medicines of each household member", "note": "" },
+    { "id": "utilities", "label": "Learn how to switch off electricity and water at the source", "note": "" },
+    { "id": "docs-safe", "label": "Keep documents and valuables where they can be grabbed quickly", "note": "" },
+    { "id": "drill", "label": "Practice a household drill", "note": "Include children and older members" },
+    { "id": "pets", "label": "Plan for pets and livestock", "note": "" },
+    { "id": "alerts", "label": "Find out how your barangay shares warnings", "note": "Sirens, social media, text, or announcements" }
+  ]
+}

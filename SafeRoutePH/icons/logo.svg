@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SafeRoute PH logo">
+  <path d="M32 3 55 11v19c0 15-9.5 25.5-23 31C18.500 55.500 9 45 9 30V11z" fill="#0b3a5b"/>
+  <path d="M32 6.500 52 13.500v16.500c0 13.200-8.200 22.600-20 27.700C20.200 52.600 12 43.200 12 30V13.500z" fill="#0e5a8a"/>
+  <path d="M17 46c6-1 8-6 13-7s8 3 12-1 4-9 3-13" fill="none" stroke="#5eead4" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="1 6.500"/>
+  <circle cx="45" cy="21" r="7.500" fill="#ffb000"/>
+  <path d="M41.500 21.200l2.600 2.600 5-5.400" fill="none" stroke="#0b3a5b" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="17" cy="46" r="3" fill="#fff"/>
+</svg>

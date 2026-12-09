@@ -1,0 +1,11 @@
+{
+  "lastReviewed": "2026-12-08",
+  "items": [
+    { "name": "CDO CDRRMD", "purpose": "Local disaster management information", "url": "https://cdrrmd.cagayandeoro.gov.ph/", "live": true },
+    { "name": "PAGASA", "purpose": "Weather forecasts, warnings and cyclone bulletins", "url": "https://www.pagasa.dost.gov.ph/", "live": true },
+    { "name": "PAGASA Cagayan de Oro River Basin", "purpose": "River basin flood information", "url": "https://www.pagasa.dost.gov.ph/flood/cagayan-de-oro", "live": true },
+    { "name": "PHIVOLCS", "purpose": "Earthquake, tsunami and volcano information", "url": "https://www.phivolcs.dost.gov.ph/", "live": true },
+    { "name": "HazardHunterPH", "purpose": "Check hazard exposure of a specific location", "url": "https://hazardhunter.georisk.gov.ph/map", "live": false },
+    { "name": "Philippine eHotlines", "purpose": "Government emergency hotline directory", "url": "https://ehotlines.e.gov.ph/", "live": false }
+  ]
+}
