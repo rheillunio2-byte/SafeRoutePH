@@ -1,0 +1,12 @@
+{
+  "name": "saferouteph",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Disaster preparedness for Cagayan de Oro City (static site, no build step)",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
