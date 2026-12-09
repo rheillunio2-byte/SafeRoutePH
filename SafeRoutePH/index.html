@@ -1,362 +1,277 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1724">
-  <meta name="description" content="SafeRoute PH helps Cagayan de Oro residents access disaster preparedness information, emergency contacts, and personal evacuation planning tools.">
-  <title>SafeRoute PH | Cagayan de Oro</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <meta name="theme-color" content="#0b3a5b">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://nominatim.openstreetmap.org; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="SafeRoute PH helps Cagayan de Oro residents prepare for disasters: emergency contacts, preparedness checklists, hazard guides, and a map with verified facilities only.">
+  <title>SafeRoute PH | Disaster preparedness for Cagayan de Oro</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#dashboard">
-        <span class="brand-icon">S</span>
-        <span>
-          <strong>SafeRoute<span>PH</span></strong>
-          <small>DISASTER PREPAREDNESS</small>
-        </span>
-      </a>
-
-      <div class="sidebar-label">WORKSPACE</div>
-      <nav class="navigation">
-        <a href="#dashboard" class="nav-link active"><span>⌂</span> Dashboard</a>
-        <a href="#map-section" class="nav-link"><span>⌖</span> City Map</a>
-        <a href="#planner" class="nav-link"><span>▤</span> Evacuation Planner</a>
-        <a href="#go-bag" class="nav-link"><span>▣</span> Go-Bag Checklist</a>
-        <a href="#hazards" class="nav-link"><span>⚠</span> Hazard Guides</a>
-        <a href="#emergency" class="nav-link"><span>☎</span> Emergency Contacts</a>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <div class="sidebar-note">
-          <span class="note-icon">✦</span>
-          <strong>Preparedness starts with you.</strong>
-          <p>Know your risks. Prepare your family. Stay informed.</p>
-        </div>
-        <div class="sidebar-footer">SAFE ROUTE PH · CDO PILOT</div>
-      </div>
-    </aside>
-
-    <main class="main-content" id="dashboard">
-      <header class="topbar">
-        <button class="menu-button" id="menu-toggle" aria-label="Toggle navigation">☰</button>
-        <div class="breadcrumb">Philippines <span>/</span> Northern Mindanao <span>/</span> <strong>Cagayan de Oro</strong></div>
-        <div class="topbar-right">
-          <span class="pilot-tag">CDO PILOT PROJECT</span>
-          <span class="profile-avatar">PH</span>
-        </div>
-      </header>
-
-      <div class="content-wrap">
-        <section class="welcome-section">
-          <div>
-            <div class="eyebrow"><span class="status-dot"></span> YOUR LOCAL PREPAREDNESS HUB</div>
-            <h1>Be prepared.<br><span>Stay one step ahead.</span></h1>
-            <p class="welcome-description">
-              Disaster preparedness information and planning tools for residents of Cagayan de Oro City.
-            </p>
-            <div class="welcome-actions">
-              <a class="btn btn-primary" href="#planner">Create evacuation plan <span>→</span></a>
-              <a class="btn btn-outline" href="#hazards">Explore safety guides</a>
-            </div>
-          </div>
-          <div class="welcome-illustration" aria-hidden="true">
-            <div class="illustration-ring ring-one"></div>
-            <div class="illustration-ring ring-two"></div>
-            <div class="illustration-center">⌖</div>
-            <div class="illustration-caption">CDO<br><strong>READY</strong></div>
-          </div>
-        </section>
-
-        <section class="notice-banner">
-          <div class="notice-symbol">!</div>
-          <div>
-            <strong>Emergency reminder</strong>
-            <p>For immediate emergencies, contact 911 and follow instructions from local authorities. This website is an independent preparedness project, not an official emergency-response service.</p>
-          </div>
-        </section>
-
-        <section class="section-block">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow">YOUR QUICK OVERVIEW</div>
-              <h2>Preparedness at a glance</h2>
-            </div>
-            <span class="section-caption">Cagayan de Oro City</span>
-          </div>
-
-          <div class="stats-grid">
-            <article class="stat-card">
-              <div class="stat-icon teal">⌖</div>
-              <div class="stat-label">Coverage area</div>
-              <div class="stat-value">CDO City</div>
-              <div class="stat-subtitle">Initial pilot coverage</div>
-            </article>
-            <article class="stat-card">
-              <div class="stat-icon orange">⚠</div>
-              <div class="stat-label">Hazard guides</div>
-              <div class="stat-value">03</div>
-              <div class="stat-subtitle">Flood, earthquake, typhoon</div>
-            </article>
-            <article class="stat-card">
-              <div class="stat-icon blue">☎</div>
-              <div class="stat-label">Emergency hotline</div>
-              <div class="stat-value">911</div>
-              <div class="stat-subtitle">National emergency hotline</div>
-            </article>
-            <article class="stat-card">
-              <div class="stat-icon purple">▣</div>
-              <div class="stat-label">Your go-bag</div>
-              <div class="stat-value" id="bag-progress">0%</div>
-              <div class="stat-subtitle">Checklist completion</div>
-            </article>
-          </div>
-        </section>
-
-        <section class="section-block map-section" id="map-section">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow">LOCATION AWARENESS</div>
-              <h2>Explore Cagayan de Oro</h2>
-              <p class="section-description">Explore the city map and identify your surroundings.</p>
-            </div>
-            <button class="btn btn-outline btn-small" id="locate-button">⌖ Find my location</button>
-          </div>
-
-          <div class="map-card">
-            <div class="map-toolbar">
-              <div class="map-title"><span class="map-live-dot"></span> CDO LOCATION MAP</div>
-              <span class="map-caption">OpenStreetMap</span>
-            </div>
-            <div id="map" role="application" aria-label="Interactive map of Cagayan de Oro City"></div>
-            <div class="map-footer">
-              <span>ⓘ Map marker indicates the city-center orientation point only.</span>
-              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Map data attribution</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-block" id="emergency">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow">IMPORTANT NUMBERS</div>
-              <h2>Emergency contacts</h2>
-              <p class="section-description">Keep these official contact details accessible.</p>
-            </div>
-          </div>
-
-          <div class="contact-grid">
-            <article class="contact-card emergency-card">
-              <div class="contact-icon">☎</div>
-              <div class="contact-info">
-                <span class="contact-type">NATIONAL EMERGENCY HOTLINE</span>
-                <h3>911</h3>
-                <p>For immediate emergencies.</p>
-              </div>
-              <a class="contact-action" href="tel:911">Call ↗</a>
-            </article>
-
-            <article class="contact-card">
-              <div class="contact-icon teal">✚</div>
-              <div class="contact-info">
-                <span class="contact-type">CDO CDRRMD</span>
-                <h3>(088) 853-9393</h3>
-                <p>City Disaster Risk Reduction and Management Department.</p>
-              </div>
-              <a class="contact-action" href="tel:+63888539393">Call ↗</a>
-            </article>
-
-            <article class="contact-card">
-              <div class="contact-icon blue">☎</div>
-              <div class="contact-info">
-                <span class="contact-type">CDO CDRRMD MOBILE</span>
-                <h3>0917 770 5044</h3>
-                <p>Additional CDRRMD contact number.</p>
-              </div>
-              <a class="contact-action" href="tel:+639177705044">Call ↗</a>
-            </article>
-
-            <article class="contact-card">
-              <div class="contact-icon purple">✉</div>
-              <div class="contact-info">
-                <span class="contact-type">CDO CDRRMD EMAIL</span>
-                <h3 class="email-value">cdo.ororescue911@gmail.com</h3>
-                <p>Official department email listed in city resources.</p>
-              </div>
-              <a class="contact-action" href="mailto:cdo.ororescue911@gmail.com">Email ↗</a>
-            </article>
-          </div>
-          <p class="small-disclaimer">Contact information should be reconfirmed with the responsible office. Do not rely on this page as a replacement for emergency dispatch.</p>
-        </section>
-
-        <section class="section-block" id="planner">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow">PLAN BEFORE IT HAPPENS</div>
-              <h2>Your evacuation planner</h2>
-              <p class="section-description">Prepare a basic household plan before an emergency occurs.</p>
-            </div>
-          </div>
-
-          <div class="planner-card">
-            <form id="evacuation-form" class="planner-form">
-              <div class="form-grid">
-                <label>
-                  Household / plan name
-                  <input type="text" id="household" placeholder="e.g. Family evacuation plan" maxlength="80">
-                </label>
-                <label>
-                  Barangay
-                  <input type="text" id="barangay" placeholder="Enter your barangay" maxlength="80">
-                </label>
-                <label>
-                  Meeting point
-                  <input type="text" id="meeting-point" placeholder="A familiar, agreed meeting location" maxlength="120">
-                </label>
-                <label>
-                  Emergency contact
-                  <input type="tel" id="family-contact" placeholder="Family contact number" maxlength="30">
-                </label>
-              </div>
-              <div class="planner-warning">
-                <strong>Important:</strong> Confirm your evacuation destination with your barangay or CDRRMD. Do not assume a location is an official evacuation center.
-              </div>
-              <button class="btn btn-primary" type="submit">Save my plan →</button>
-            </form>
-            <div class="saved-plan" id="saved-plan" aria-live="polite">
-              <div class="empty-state-icon">▤</div>
-              <strong>No saved plan yet</strong>
-              <p>Complete the form to create your household plan on this device.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-block" id="go-bag">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow">PREPARE YOUR ESSENTIALS</div>
-              <h2>Emergency go-bag checklist</h2>
-              <p class="section-description">Check the essentials you already have prepared.</p>
-            </div>
-            <span class="progress-label" id="checklist-count">0 of 12 items</span>
-          </div>
-
-          <div class="checklist-card">
-            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-            <div class="checklist-grid" id="checklist">
-              <label class="check-item"><input type="checkbox" value="Water"><span class="custom-check"></span><span><strong>Drinking water</strong><small>Safe drinking water supply</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Food"><span class="custom-check"></span><span><strong>Ready-to-eat food</strong><small>Non-perishable food</small></span></label>
-              <label class="check-item"><input type="checkbox" value="First aid"><span class="custom-check"></span><span><strong>First-aid kit</strong><small>Basic first-aid supplies</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Medicine"><span class="custom-check"></span><span><strong>Personal medicines</strong><small>Necessary medicines and prescriptions</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Flashlight"><span class="custom-check"></span><span><strong>Flashlight</strong><small>With extra batteries</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Power bank"><span class="custom-check"></span><span><strong>Power bank</strong><small>Fully charged backup power</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Documents"><span class="custom-check"></span><span><strong>Important documents</strong><small>Copies in a waterproof pouch</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Clothes"><span class="custom-check"></span><span><strong>Extra clothing</strong><small>Dry clothes and underwear</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Hygiene"><span class="custom-check"></span><span><strong>Hygiene supplies</strong><small>Soap, tissue, sanitizer</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Whistle"><span class="custom-check"></span><span><strong>Emergency whistle</strong><small>For signaling for help</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Cash"><span class="custom-check"></span><span><strong>Emergency cash</strong><small>Small bills and coins</small></span></label>
-              <label class="check-item"><input type="checkbox" value="Masks"><span class="custom-check"></span><span><strong>Face masks</strong><small>Personal protective supplies</small></span></label>
-            </div>
-            <div class="checklist-footer">
-              <span id="checklist-message">Start preparing your emergency kit.</span>
-              <button class="text-button" id="reset-checklist" type="button">Reset checklist</button>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-block" id="hazards">
-          <div class="section-heading">
-            <div>
-              <div class="eyebrow">KNOW WHAT TO DO</div>
-              <h2>Disaster preparedness guides</h2>
-              <p class="section-description">Basic safety reminders for common hazards.</p>
-            </div>
-          </div>
-
-          <div class="hazard-grid">
-            <article class="hazard-card">
-              <div class="hazard-visual flood-visual">〰</div>
-              <div class="hazard-content">
-                <span class="hazard-tag flood-tag">FLOODING</span>
-                <h3>When floodwaters rise</h3>
-                <p>Move to higher ground when instructed. Avoid walking or driving through floodwater.</p>
-                <ul>
-                  <li>Monitor official weather and flood advisories.</li>
-                  <li>Move electrical appliances and important documents to higher places when safe.</li>
-                  <li>Evacuate early when authorities advise it.</li>
-                </ul>
-                <a href="https://www.pagasa.dost.gov.ph/flood/cagayan-de-oro" target="_blank" rel="noopener noreferrer">Check PAGASA flood information ↗</a>
-              </div>
-            </article>
-
-            <article class="hazard-card">
-              <div class="hazard-visual quake-visual">⌁</div>
-              <div class="hazard-content">
-                <span class="hazard-tag quake-tag">EARTHQUAKE</span>
-                <h3>During ground shaking</h3>
-                <p>Protect yourself using Drop, Cover, and Hold On.</p>
-                <ul>
-                  <li>Stay away from windows and heavy objects.</li>
-                  <li>Do not use elevators during or immediately after shaking.</li>
-                  <li>Expect possible aftershocks and follow official instructions.</li>
-                </ul>
-                <a href="https://www.phivolcs.dost.gov.ph/" target="_blank" rel="noopener noreferrer">Visit PHIVOLCS ↗</a>
-              </div>
-            </article>
-
-            <article class="hazard-card">
-              <div class="hazard-visual storm-visual">☁</div>
-              <div class="hazard-content">
-                <span class="hazard-tag storm-tag">TROPICAL CYCLONE</span>
-                <h3>Before a strong storm</h3>
-                <p>Prepare your household and stay updated through official weather bulletins.</p>
-                <ul>
-                  <li>Secure loose outdoor objects before strong winds arrive.</li>
-                  <li>Charge phones and prepare emergency supplies.</li>
-                  <li>Follow evacuation orders and avoid exposed areas.</li>
-                </ul>
-                <a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">Visit PAGASA ↗</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="official-section">
-          <div>
-            <div class="eyebrow">TRUST OFFICIAL INFORMATION</div>
-            <h2>Stay informed. Stay prepared.</h2>
-            <p>Use verified government resources for current advisories, warnings, and instructions.</p>
-          </div>
-          <div class="official-links">
-            <a href="https://cdrrmd.cagayandeoro.gov.ph/" target="_blank" rel="noopener noreferrer">CDO CDRRMD ↗</a>
-            <a href="https://www.pagasa.dost.gov.ph/flood/cagayan-de-oro" target="_blank" rel="noopener noreferrer">PAGASA CDO ↗</a>
-            <a href="https://hazardhunter.georisk.gov.ph/map" target="_blank" rel="noopener noreferrer">HazardHunterPH ↗</a>
-            <a href="https://ehotlines.e.gov.ph/" target="_blank" rel="noopener noreferrer">PH eHotlines ↗</a>
-          </div>
-        </section>
-
-        <footer class="footer">
-          <a class="brand footer-brand" href="#dashboard">
-            <span class="brand-icon">S</span>
-            <span><strong>SafeRoute<span>PH</span></strong><small>CDO PILOT PROJECT</small></span>
-          </a>
-          <p>Independent disaster-preparedness project. Not affiliated with or endorsed by any government agency.</p>
-          <span>© 2026 SafeRoute PH</span>
-        </footer>
-      </div>
-    </main>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="offline-banner" class="banner banner-warn" role="status" hidden>
+    You are offline. Your saved plan and checklists still work. The map and official websites need internet.
+  </div>
+  <div id="storage-banner" class="banner banner-warn" role="status" hidden>
+    This browser is blocking storage (for example in private mode), so your progress cannot be saved.
   </div>
 
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="SafeRoute PH home">
+        <svg class="logo" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+          <path d="M32 3 55 11v19c0 15-9.500 25.500-23 31C18.500 55.500 9 45 9 30V11z" fill="#082c47"/>
+          <path d="M32 6.500 52 13.500v16.500c0 13.200-8.200 22.600-20 27.700C20.200 52.600 12 43.200 12 30V13.500z" fill="#0e5a8a"/>
+          <path class="logo-route" d="M17 46c6-1 8-6 13-7s8 3 12-1 4-9 3-13" fill="none" stroke="#5eead4" stroke-width="3.500" stroke-linecap="round" pathLength="100"/>
+          <circle cx="17" cy="46" r="3" fill="#fff"/>
+          <g class="logo-pin"><circle cx="45" cy="21" r="7.500" fill="#ffb000"/><path d="M41.500 21.200l2.600 2.600 5-5.400" fill="none" stroke="#082c47" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </svg>
+        <span class="brand-text"><strong>SafeRoute PH</strong><small>Cagayan de Oro City</small></span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#info">Emergency info</a>
+        <a href="#map-section">Map</a>
+        <a href="#prepare">Prepare</a>
+        <a href="#guides">Guides</a>
+        <a href="#report">Report</a>
+      </nav>
+      <a class="btn btn-emergency" href="tel:911">Call 911</a>
+      <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+    <svg class="hero-art" viewBox="0 0 600 400" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#fff" stroke-width="1.500" opacity=".16">
+        <path d="M-20 320C80 280 140 340 240 300S400 230 480 260 600 220 640 200"/>
+        <path d="M-20 350C100 320 160 370 260 335S410 270 490 295 600 265 640 250"/>
+        <path d="M-20 290C60 240 150 300 250 255S410 190 490 225 600 170 640 150"/>
+      </g>
+      <path class="hero-route" d="M40 340C120 300 170 330 250 280S380 200 470 150" fill="none" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" opacity=".7"/>
+      <circle class="hero-pulse" cx="470" cy="150" r="10" fill="none" stroke="#ffb000" stroke-width="2"/>
+      <circle cx="470" cy="150" r="6" fill="#ffb000"/>
+    </svg>
+    <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Cagayan de Oro City pilot</p>
+          <h1>Prepare before a disaster. Know where to turn during one.</h1>
+          <p class="lead">Emergency contacts, preparedness checklists, hazard guides and a map for Cagayan de Oro residents. Everything here shows where it came from and when it was checked.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#info">Emergency contacts</a>
+            <a class="btn btn-secondary" href="#prepare">Build my plan</a>
+          </div>
+        </div>
+        <aside class="card readiness" aria-labelledby="readiness-title">
+          <h2 id="readiness-title" class="card-title">Your preparedness</h2>
+          <div class="ring" id="overall-bar" role="progressbar" aria-labelledby="readiness-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><p class="big-number"><span id="overall-pct">0</span>%</p></div>
+          <ul class="mini-list">
+            <li>Go-bag <strong id="r-gobag">0%</strong></li>
+            <li>Family checklist <strong id="r-family">0%</strong></li>
+            <li>Household plan <strong id="r-plan">Not saved</strong></li>
+            <li>Personal contacts <strong id="r-contacts">0</strong></li>
+          </ul>
+          <p class="fine">Saved only in this browser.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <nav class="quick" aria-label="Quick actions">
+        <a class="tile tile-red" href="tel:911"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg><strong>Call 911</strong><span>Immediate emergency</span></a>
+        <a class="tile" href="#info"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.900M16 3.100a4 4 0 0 1 0 7.800"/></svg><strong>Contacts</strong><span>Verified numbers and sources</span></a>
+        <a class="tile" href="#map-section"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><strong>Evacuation info</strong><span>Map and facilities</span></a>
+        <a class="tile" href="#guides"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.500A2.500 2.500 0 0 1 6.500 17H20V3H6.500A2.500 2.500 0 0 0 4 5.500z"/><path d="M4 19.500A2.500 2.500 0 0 0 6.500 22H20v-5"/></svg><strong>What to do</strong><span>Before, during, after</span></a>
+      </nav>
+      <!-- NOT-LIVE NOTICE + LEGEND -->
+      <section class="notice" aria-labelledby="notice-title">
+        <h2 id="notice-title" class="notice-title">This site does not monitor live conditions</h2>
+        <p>For current warnings, use the official sources. SafeRoute PH is an independent project and not a government service.</p>
+        <p class="live-links" id="live-links"></p>
+        <ul class="legend" aria-label="How information is labeled">
+          <li><span class="badge badge-verified">Verified</span> Found on an official source, with date</li>
+          <li><span class="badge badge-unverified">Unverified</span> Not confirmed. Check before relying on it</li>
+          <li><span class="badge badge-general">General guidance</span> Standard safety advice</li>
+          <li><span class="badge badge-community">Community report</span> Unreviewed. Never an official alert</li>
+          <li><span class="badge badge-demo">Demo</span> Sample data only</li>
+        </ul>
+      </section>
+
+      <!-- EMERGENCY INFORMATION CENTER -->
+      <section class="section" id="info" aria-labelledby="info-title">
+        <div class="section-head">
+          <p class="eyebrow">Emergency information center</p>
+          <h2 id="info-title">Contacts, advisories and official sources</h2>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Emergency contacts</h3>
+            <div id="contacts" class="stack" aria-live="polite"><p class="state state-loading">Loading contacts…</p></div>
+          </div>
+          <div>
+            <h3>Advisories and announcements</h3>
+            <div id="advisories" class="stack" aria-live="polite"><p class="state state-loading">Loading advisories…</p></div>
+            <h3 class="mt">Official sources</h3>
+            <ul id="sources" class="source-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAP -->
+      <section class="section" id="map-section" aria-labelledby="map-title">
+        <div class="section-head">
+          <p class="eyebrow">Map</p>
+          <h2 id="map-title">Evacuation centers and facilities</h2>
+          <p class="section-desc">Only facilities with an official source and verification date appear by default.</p>
+        </div>
+
+        <div class="card map-card">
+          <div class="map-tools">
+            <form id="search-form" class="search-form" role="search">
+              <label class="sr-only" for="search-input">Search a place in Cagayan de Oro</label>
+              <input id="search-input" type="search" maxlength="100" placeholder="Search a place or barangay" autocomplete="off">
+              <button class="btn btn-primary" type="submit">Search</button>
+            </form>
+            <div class="map-buttons">
+              <button class="btn btn-secondary" id="locate-button" type="button">Use my location</button>
+              <button class="btn btn-ghost" id="reset-view" type="button">Reset view</button>
+            </div>
+          </div>
+          <ul id="search-results" class="search-results" hidden></ul>
+          <p class="fine" id="privacy-note">Using your location is optional. It is only used to center the map in your browser. It is not sent to or stored by SafeRoute PH. You can also search, or click the map to choose an area. Map tiles are loaded from OpenStreetMap, and searches are sent to OpenStreetMap's Nominatim service.</p>
+          <label class="check-inline"><input type="checkbox" id="show-unverified"> Also show unverified or demo entries (clearly marked)</label>
+
+          <div class="map-wrap">
+            <div id="map" role="application" aria-label="Map of Cagayan de Oro City"></div>
+            <div id="map-fallback" class="state state-error" hidden></div>
+          </div>
+          <p id="map-status" class="state" role="status" aria-live="polite"></p>
+          <div id="facility-list" class="stack"></div>
+          <p class="fine">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. A pin you place yourself is not an evacuation site. Always confirm evacuation destinations and routes with your barangay or CDRRMD.</p>
+        </div>
+      </section>
+
+      <!-- PREPARE -->
+      <section class="section" id="prepare" aria-labelledby="prepare-title">
+        <div class="section-head">
+          <p class="eyebrow">Disaster preparedness</p>
+          <h2 id="prepare-title">Prepare your household</h2>
+          <p class="section-desc">Progress is saved in this browser only. Avoid entering sensitive personal information.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card" aria-labelledby="gobag-title">
+            <div class="card-head">
+              <h3 id="gobag-title">Go-bag checklist</h3>
+              <span class="count" id="gobag-count">0 of 0</span>
+            </div>
+            <div class="bar"><div class="bar-fill" id="gobag-fill"></div></div>
+            <ul class="checklist" id="gobag-list"></ul>
+            <form id="gobag-add" class="inline-form">
+              <label class="sr-only" for="gobag-new">Add your own go-bag item</label>
+              <input id="gobag-new" type="text" maxlength="60" placeholder="Add your own item">
+              <button class="btn btn-secondary" type="submit">Add</button>
+            </form>
+            <p class="form-error" id="gobag-error" role="alert"></p>
+            <button class="text-button" id="gobag-reset" type="button">Reset checklist</button>
+          </article>
+
+          <article class="card" aria-labelledby="family-title">
+            <div class="card-head">
+              <h3 id="family-title">Family preparedness</h3>
+              <span class="count" id="family-count">0 of 0</span>
+            </div>
+            <div class="bar"><div class="bar-fill" id="family-fill"></div></div>
+            <ul class="checklist" id="family-list"></ul>
+            <button class="text-button" id="family-reset" type="button">Reset checklist</button>
+          </article>
+
+          <article class="card" aria-labelledby="plan-title">
+            <h3 id="plan-title">Household evacuation plan</h3>
+            <form id="plan-form" class="form" novalidate>
+              <label>Plan name<input id="plan-household" maxlength="80" placeholder="e.g. Family plan"></label>
+              <label>Barangay<input id="plan-barangay" maxlength="80" placeholder="Your barangay"></label>
+              <label>Family meeting point<input id="plan-meeting" maxlength="120" placeholder="Agreed meeting place"></label>
+              <label>Evacuation site given by your barangay or CDRRMD<input id="plan-evac" maxlength="120" placeholder="Leave blank until confirmed"></label>
+              <label>Family emergency contact number<input id="plan-contact" type="tel" maxlength="30" placeholder="e.g. 09XX XXX XXXX"><span class="field-error" id="plan-contact-error"></span></label>
+              <label class="check-inline"><input type="checkbox" id="plan-confirmed"> I confirmed this plan with my barangay or CDRRMD</label>
+              <p class="form-error" id="plan-error" role="alert"></p>
+              <div class="row">
+                <button class="btn btn-primary" type="submit">Save plan</button>
+                <button class="btn btn-secondary" id="plan-print" type="button">Print plan</button>
+              </div>
+            </form>
+            <div id="plan-saved" class="state" aria-live="polite"></div>
+          </article>
+
+          <article class="card" aria-labelledby="pc-title">
+            <h3 id="pc-title">My emergency contacts</h3>
+            <p class="fine">Family, neighbors and others you would call. Kept on this device only.</p>
+            <ul id="pc-list" class="stack"></ul>
+            <p id="pc-empty" class="state state-empty">No contacts added yet.</p>
+            <form id="pc-form" class="form" novalidate>
+              <label>Name<input id="pc-name" maxlength="60"></label>
+              <label>Relationship<input id="pc-rel" maxlength="40" placeholder="e.g. Sister"></label>
+              <label>Phone<input id="pc-phone" type="tel" maxlength="30"></label>
+              <p class="form-error" id="pc-error" role="alert"></p>
+              <button class="btn btn-secondary" type="submit">Add contact</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <!-- GUIDES -->
+      <section class="section" id="guides" aria-labelledby="guides-title">
+        <div class="section-head">
+          <p class="eyebrow">Hazard guides</p>
+          <h2 id="guides-title">What to do before, during and after</h2>
+        </div>
+        <div class="card">
+          <div id="guide-tabs" class="tabs" role="tablist" aria-label="Hazard type"></div>
+          <div id="guide-panel" role="tabpanel" aria-live="polite"><p class="state state-loading">Loading guides…</p></div>
+        </div>
+      </section>
+
+      <!-- REPORT -->
+      <section class="section" id="report" aria-labelledby="report-title">
+        <div class="section-head">
+          <p class="eyebrow">Reporting</p>
+          <h2 id="report-title">Reporting a hazard or emergency</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3>In an emergency</h3>
+            <p>Call <a href="tel:911"><strong>911</strong></a>. For road blockages, flooding or other hazards that need the city's attention, contact CDRRMD using the verified contacts above or your barangay office.</p>
+          </article>
+          <article class="card">
+            <h3>Community hazard reports <span class="badge badge-demo">Not enabled</span></h3>
+            <p>Community reporting needs a secure server with moderator review, which this static site does not have. Until it exists, no reports can be submitted here, and nothing on this site is presented as a community report.</p>
+            <p class="fine">Planned workflow: Submitted, then Under review, then Accepted or Rejected. Accepted reports would appear as <em>Community report</em>, always separate from official alerts, with time and source shown. See the README for the design.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>SafeRoute PH</strong> is an independent preparedness project. It is not affiliated with or endorsed by any government agency, and it does not provide emergency dispatch.</p>
+      <p class="fine">&copy; 2026 SafeRoute PH. <a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <a id="to-top" class="to-top" href="#top" aria-label="Back to top">↑</a>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="lib.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

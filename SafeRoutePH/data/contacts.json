@@ -1,0 +1,71 @@
+{
+  "lastReviewed": "2026-12-08",
+  "note": "Only numbers found on an official source are marked verified. Always reconfirm with the responsible office.",
+  "items": [
+    {
+      "id": "national-911",
+      "name": "Emergency hotline",
+      "agency": "National / Cagayan de Oro (911)",
+      "number": "911",
+      "email": null,
+      "address": null,
+      "description": "For immediate emergencies: medical, fire, crime, rescue.",
+      "priority": true,
+      "status": "verified",
+      "source": "Listed under CDRRMD on the Cagayan de Oro City Government website",
+      "sourceUrl": "https://cagayandeoro.gov.ph/index.php/news/the-city-hall/the-departments-and-offices/96-city-disaster-risk-reduction-management-department.html",
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "cdrrmd-mobile",
+      "name": "CDRRMD (Oro Rescue) mobile",
+      "agency": "City Disaster Risk Reduction and Management Department",
+      "number": "09177705044",
+      "email": null,
+      "address": "Ground Floor, Legislative Building, City Hall, Cagayan de Oro City",
+      "description": "City disaster risk reduction and rescue office.",
+      "priority": false,
+      "status": "verified",
+      "source": "Cagayan de Oro City Government website (CDRRMD page)",
+      "sourceUrl": "https://cagayandeoro.gov.ph/index.php/news/the-city-hall/the-departments-and-offices/96-city-disaster-risk-reduction-management-department.html",
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "cdrrmd-landline",
+      "name": "CDRRMD landline",
+      "agency": "City Disaster Risk Reduction and Management Department",
+      "number": "(088) 853-9393",
+      "email": null,
+      "address": null,
+      "description": "Carried over from an earlier version of this project.",
+      "priority": false,
+      "status": "unverified",
+      "source": "Not found on the official pages checked on 2026-12-08. Reconfirm before relying on it.",
+      "sourceUrl": null,
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "cdrrmd-email",
+      "name": "CDRRMD email",
+      "agency": "City Disaster Risk Reduction and Management Department",
+      "number": null,
+      "email": "cdo.ororescue911@gmail.com",
+      "address": null,
+      "description": "Carried over from an earlier version of this project.",
+      "priority": false,
+      "status": "unverified",
+      "source": "The official page hides email addresses from automated readers, so this could not be confirmed. Reconfirm before relying on it.",
+      "sourceUrl": null,
+      "lastChecked": "2026-12-08"
+    }
+  ],
+  "links": [
+    {
+      "name": "Oro Rescue on Facebook",
+      "url": "https://www.facebook.com/ORORESCUE",
+      "status": "verified",
+      "source": "Linked from the CDRRMD entry on the Cagayan de Oro City Government website",
+      "lastChecked": "2026-12-08"
+    }
+  ]
+}

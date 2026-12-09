@@ -1,0 +1,111 @@
+{
+  "reviewed": "2026-12-08",
+  "disclaimer": "General preparedness guidance, not an official local instruction. During an event, follow instructions from CDRRMD, your barangay, and national agencies.",
+  "hazards": [
+    {
+      "id": "flood",
+      "name": "Flooding",
+      "summary": "Cagayan de Oro has a river basin and low-lying areas that can flood during heavy rain.",
+      "before": [
+        "Check your location's hazard exposure on HazardHunterPH.",
+        "Ask your barangay or CDRRMD for the designated evacuation site and route for your area.",
+        "Prepare your go-bag and keep documents in a waterproof pouch.",
+        "Know where to find official rainfall and river-basin information, and check it when heavy rain is forecast."
+      ],
+      "during": [
+        "Leave early when authorities advise evacuation.",
+        "Never walk, swim or drive through floodwater.",
+        "Move to higher ground and stay away from riverbanks.",
+        "If safe and time allows, switch off electricity at the main before leaving."
+      ],
+      "after": [
+        "Return home only when authorities say it is safe.",
+        "Avoid floodwater. It can be contaminated or near live wires.",
+        "Use safe drinking water until authorities say the supply is safe.",
+        "Photograph damage and dry out your home to limit mold."
+      ],
+      "links": [
+        { "label": "PAGASA CDO River Basin", "url": "https://www.pagasa.dost.gov.ph/flood/cagayan-de-oro" },
+        { "label": "HazardHunterPH", "url": "https://hazardhunter.georisk.gov.ph/map" }
+      ]
+    },
+    {
+      "id": "earthquake",
+      "name": "Earthquake",
+      "summary": "Earthquakes strike without warning. What you do in the first seconds matters.",
+      "before": [
+        "Secure heavy furniture, shelves and appliances.",
+        "Identify sturdy tables or desks to take cover under, and keep exits clear.",
+        "Practice Drop, Cover, and Hold On with your household.",
+        "Keep a flashlight and shoes near your bed."
+      ],
+      "during": [
+        "Drop, Cover, and Hold On. Protect your head and neck.",
+        "Stay away from windows and objects that can fall.",
+        "Do not use elevators.",
+        "If outdoors, move away from buildings, walls and power lines."
+      ],
+      "after": [
+        "Expect aftershocks. Drop, Cover, and Hold On again each time.",
+        "Check yourself and others for injuries and give first aid if trained.",
+        "Leave damaged buildings. If you smell gas, avoid flames and switches.",
+        "If you are near the coast and feel strong or long shaking, move to higher ground right away without waiting for a warning, then follow PHIVOLCS information."
+      ],
+      "links": [
+        { "label": "PHIVOLCS", "url": "https://www.phivolcs.dost.gov.ph/" }
+      ]
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "summary": "Fire spreads quickly in dense neighborhoods. Early escape saves lives.",
+      "before": [
+        "Plan two ways out of every room and practice them.",
+        "Do not overload electrical sockets and keep flammables away from stoves and heaters.",
+        "Keep matches, lighters and candles out of children's reach.",
+        "Keep your go-bag near the exit."
+      ],
+      "during": [
+        "Alert everyone and get out immediately. Do not stop for belongings.",
+        "Stay low under smoke. Check doors with the back of your hand before opening.",
+        "Do not use elevators.",
+        "Once out, stay out. Call 911 from a safe place.",
+        "If your clothes catch fire: Stop, Drop, and Roll."
+      ],
+      "after": [
+        "Do not re-enter until fire authorities say it is safe.",
+        "Seek medical attention for burns or smoke inhalation.",
+        "Contact your barangay for assistance and record damage."
+      ],
+      "links": [
+        { "label": "CDO CDRRMD", "url": "https://cdrrmd.cagayandeoro.gov.ph/" }
+      ]
+    },
+    {
+      "id": "severe-weather",
+      "name": "Severe weather",
+      "summary": "Tropical cyclones, strong winds and thunderstorms can cause floods and landslides.",
+      "before": [
+        "Follow PAGASA bulletins and any wind signals declared for your area.",
+        "Secure or bring in loose outdoor objects. Trim weak branches.",
+        "Charge phones and power banks. Prepare food and water.",
+        "Know your evacuation site and leave early if advised."
+      ],
+      "during": [
+        "Stay indoors, away from windows.",
+        "Evacuate immediately if ordered. Avoid rivers, slopes and the coast.",
+        "A calm period can be the eye of the storm. Stay in shelter until officials say it is over.",
+        "During lightning, stay away from water, open areas and metal objects."
+      ],
+      "after": [
+        "Wait for the all-clear before going outside.",
+        "Stay away from downed power lines, floodwater and weakened structures.",
+        "Check on neighbors, especially older people and those living alone.",
+        "Watch for landslides after prolonged rain."
+      ],
+      "links": [
+        { "label": "PAGASA", "url": "https://www.pagasa.dost.gov.ph/" }
+      ]
+    }
+  ]
+}
